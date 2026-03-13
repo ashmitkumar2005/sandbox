@@ -44,8 +44,9 @@ This will copy the current selection in the sandbox to your host's clipboard.
 
 ## Dependencies
 - `bubblewrap`
-- `Xephyr`
+- `Xephyr` (xserver-xephyr)
 - `openbox`
 - `xclip`
 - `wmctrl`
-- `dpkg-deb` (usually part of `dpkg`)
+- `x11-xserver-utils` (for xrandr)
+- `dpkg` (for dpkg-deb)

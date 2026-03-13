@@ -6,7 +6,7 @@ set -e
 echo "--- Sandbox Tool Installer ---"
 
 # 1. Dependency Check
-DEPS=(bubblewrap xserver-xephyr openbox xclip wmctrl)
+DEPS=(bubblewrap xserver-xephyr openbox xclip wmctrl x11-xserver-utils dpkg)
 MISSING=()
 
 for dep in "${DEPS[@]}"; do
