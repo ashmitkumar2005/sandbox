@@ -1,0 +1,7 @@
+#!/bin/bash
+# Minimal spoofing for lsb_release command
+echo "No LSB modules are available."
+echo "Distributor ID: Ubuntu"
+echo "Description:    Ubuntu 24.04 LTS"
+echo "Release:        24.04"
+echo "Codename:       noble"
