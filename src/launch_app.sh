@@ -20,6 +20,9 @@ if [ ! -f "$TARGET_FILE" ]; then
     exit 1
 fi
 
+# Convert to absolute path to prevent issues after cd /tmp
+TARGET_FILE=$(realpath "$TARGET_FILE")
+
 echo "Target File: $TARGET_FILE"
 
 # Dependencies Check
