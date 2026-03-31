@@ -1,0 +1,9 @@
+*.deb
+*.AppImage
+*.zip
+*.tar.gz
+*.tar.xz
+.sandbox-tool/
+__pycache__/
+*.log
+debian/

@@ -1,4 +1,4 @@
-# Sandbox Tool
+# Rivox
 
 A lightweight utility to run AppImages and DEB packages in an isolated, spoofed Ubuntu 24.04 environment using `bubblewrap` and `Xephyr`.
 
@@ -12,41 +12,61 @@ A lightweight utility to run AppImages and DEB packages in an isolated, spoofed 
 
 ## Installation
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/ashmitkumar2005/sandbox.git
-   cd sandbox
-   ```
+### From .deb package
 
-2. Run the installer:
-   ```bash
-   chmod +x install.sh
-   ./install.sh
-   ```
+```bash
+sudo dpkg -i rivox_*.deb
+sudo apt-get install -f   # resolve dependencies if needed
+```
 
-3. Ensure `~/.local/bin` is in your `PATH`.
+### From source
+
+```bash
+git clone https://github.com/ashmitkumar2005/rivox.git
+cd rivox
+chmod +x install.sh
+./install.sh
+```
+
+### Manual install
+
+```bash
+make install
+```
+
+### Uninstall
+
+```bash
+sudo make uninstall
+```
 
 ## Usage
 
-### Launching an App
 ```bash
-sandbox-launch /path/to/your/app.AppImage
-# OR
-sandbox-launch /path/to/your/package.deb
+rivox /path/to/your/app.AppImage
+rivox /path/to/your/package.deb
 ```
 
 ### Clipboard Synchronization
-The tool includes a manual sync script. Bind a system hotkey (e.g., `Ctrl+Alt+C`) to:
+
+Bind a system hotkey (e.g., `Ctrl+Alt+C`) to:
+
 ```bash
-sandbox-sync-clip
+rivox-sync-clip
 ```
-This will copy the current selection in the sandbox to your host's clipboard.
 
 ## Dependencies
+
 - `bubblewrap`
 - `Xephyr` (xserver-xephyr)
 - `openbox`
 - `xclip`
 - `wmctrl`
-- `x11-xserver-utils` (for xrandr)
-- `dpkg` (for dpkg-deb)
+- `x11-xserver-utils`
+- `dpkg`
+
+Run `make check-deps` to verify.
+
+## License
+
+MIT

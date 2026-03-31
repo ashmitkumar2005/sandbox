@@ -1,5 +1,5 @@
 #!/bin/bash
-# Sandbox Launch Tool - Part of the Sandbox Project
+# Rivox - Sandbox Launch Tool
 # Uses bubblewrap and Xephyr to run apps in a spoofed Ubuntu environment.
 
 # Get the directory where the script is located
@@ -15,7 +15,7 @@ if [ -z "$TARGET_FILE" ]; then
 fi
 
 if [ ! -f "$TARGET_FILE" ]; then
-    echo "Usage: sandbox-launch <path-to-appimage-or-deb>"
+    echo "Usage: rivox <path-to-appimage-or-deb>"
     echo "Error: Path not found or file not specified."
     exit 1
 fi
@@ -28,13 +28,10 @@ echo "Target File: $TARGET_FILE"
 # Dependencies Check
 for cmd in bwrap Xephyr openbox xclip wmctrl dpkg-deb; do
     if ! command -v $cmd &> /dev/null; then
-        echo "Error: $cmd is not installed. Run install.sh to fix dependencies."
+        echo "Error: $cmd is not installed."
         exit 1
     fi
 done
-
-# Cleanup old leftover locks (safely)
-# No longer using killall Xephyr to allow multiple sessions
 
 # 1.1 Find an available X display starting from :100
 XEPHYR_DISPLAY=""
@@ -52,8 +49,8 @@ fi
 
 # 1.2 Create unique session directories
 SESSION_ID=$(date +%s%N)
-EXTRACT_DIR="/tmp/sandbox_ext_${SESSION_ID}"
-SESSION_HOME="/tmp/sandbox_home_${SESSION_ID}"
+EXTRACT_DIR="/tmp/rivox_ext_${SESSION_ID}"
+SESSION_HOME="/tmp/rivox_home_${SESSION_ID}"
 mkdir -p "$EXTRACT_DIR" "$SESSION_HOME"
 
 # Set environment for clipboard_sync.sh
